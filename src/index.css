@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Architectural subtle dot grid echoing a precision digital twin studio */
+.bg-studio-grid {
+  background-image: radial-gradient(rgba(17, 19, 21, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .bg-studio-grid {
+  background-image: radial-gradient(rgba(229, 231, 235, 0.075) 1px, transparent 1px);
+}
+
+/* Animated gradient headline accent echoing David's cobalt + amber portrait lighting */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-twin-gradient {
+  background: linear-gradient(110deg, #1E40AF 0%, #0284C7 42%, #C2410C 82%, #1E40AF 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 9s ease-in-out infinite;
+}
+
+.dark .text-twin-gradient {
+  background: linear-gradient(110deg, #60A5FA 0%, #93C5FD 38%, #FBBF24 78%, #60A5FA 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 9s ease-in-out infinite;
+}
+
+/* Smooth specular sweep across primary buttons */
+@keyframes buttonShine {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  animation: buttonShine 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Delicate ambient particles floating around the digital twin */
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 12px), -54px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-particle {
+  animation: floatParticle var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Gentle breathing outer halo behind the MetaHuman stage */
+@keyframes haloBreathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.88;
+  }
+}
+
+.animate-halo-breathe {
+  animation: haloBreathe 5.8s ease-in-out infinite;
+}
+
+/* Portfolio signature editorial marquee */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorial-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-editorial-marquee {
+  animation-play-state: paused;
+}
+
+/* Living motion for the MetaHuman 3D virtual avatar */
+@keyframes twinFloatBreath {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.028) translate3d(1px, -3px, 0) rotate(0.45deg);
+  }
+  50% {
+    transform: scale(1.04) translate3d(0, -4px, 0) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.026) translate3d(-1px, -2px, 0) rotate(-0.45deg);
+  }
+}
+
+@keyframes twinSpeakNod {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.052) translate3d(0, -3.5px, 0) rotate(0.8deg);
+  }
+  45% {
+    transform: scale(1.032) translate3d(1.5px, -1px, 0) rotate(-0.55deg);
+  }
+  70% {
+    transform: scale(1.058) translate3d(-1px, -4px, 0) rotate(0.65deg);
+  }
+}
+
+@keyframes twinOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes twinWaveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(26px, -20px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-22px, 16px, 0) scale(0.95);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-twin-breath {
+  animation: twinFloatBreath 6.8s ease-in-out infinite;
+}
+
+.animate-twin-speak {
+  animation: twinSpeakNod 1.3s ease-in-out infinite;
+}
+
+.animate-twin-orbit {
+  animation: twinOrbit 18s linear infinite;
+}
+
+.animate-twin-orbit-fast {
+  animation: twinOrbit 3.1s linear infinite;
+}
+
+.animate-twin-orbit-reverse {
+  animation: twinOrbitReverse 24s linear infinite;
+}
+
+.animate-aurora {
+  animation: auroraDrift 13s ease-in-out infinite;
+}
+
+/* Soft glass card surface */
+.surface-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .surface-glass {
+  background: rgba(15, 19, 28, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Decorative studio mesh wash (cobalt + sky + warm amber) */
+.bg-studio-mesh {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(29, 78, 216, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 52% 85%, rgba(14, 165, 233, 0.09) 0%, transparent 48%);
+}
+
+.dark .bg-studio-mesh {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(29, 78, 216, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 52% 85%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+}
+
+/* Luminous gradient hairline divider */
+.hairline-gradient {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(29, 78, 216, 0.35) 28%,
+    rgba(245, 158, 11, 0.38) 52%,
+    rgba(14, 165, 233, 0.3) 76%,
+    transparent 100%
+  );
+}
+
+.dark .hairline-gradient {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(96, 165, 250, 0.38) 28%,
+    rgba(251, 191, 36, 0.36) 52%,
+    rgba(56, 189, 248, 0.32) 76%,
+    transparent 100%
+  );
+}
+
+/* Delicate twinkling bokeh starlight */
+@keyframes softTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: softTwinkle var(--tw-dur, 4.6s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+/* Ornate luminous gradient top accent edge on featured panels */
+.panel-accent-top {
+  position: relative;
+}
+
+.panel-accent-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(29, 78, 216, 0.65),
+    rgba(245, 158, 11, 0.6),
+    transparent
+  );
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.dark .panel-accent-top::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.72),
+    rgba(251, 191, 36, 0.68),
+    transparent
+  );
+}
+
+/* Ultra-fine diamond lattice backdrop for decorative sections */
+.bg-diamond-grid {
+  background-image:
+    linear-gradient(135deg, rgba(29, 78, 216, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(245, 158, 11, 0.04) 25%, transparent 25%);
+  background-size: 48px 48px;
+}
+
+.dark .bg-diamond-grid {
+  background-image:
+    linear-gradient(135deg, rgba(96, 165, 250, 0.022) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(251, 191, 36, 0.018) 25%, transparent 25%);
+  background-size: 52px 52px;
+}
+
+/* Thin refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Smooth reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

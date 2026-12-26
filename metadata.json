@@ -1,0 +1,6 @@
+{
+  "name": "DavidOkereke AI",
+  "description": "An intelligent personal digital twin for David Okereke Chidozie — combining a private AI operating workspace, a public professional representative, structured knowledge base, three-layer memory, approval-based actions, and WhatsApp integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
